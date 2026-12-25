@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMSATS University Islamabad - Campus Complaint System</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-page">
+  <section class="brand-side">
+    <img class="logo-big" src="logo.png" alt="COMSATS University Islamabad logo">
+    <h1>Campus Complaint and Maintenance System</h1>
+    <p>Report problems with classrooms, laboratories, furniture, electricity and internet. Follow each complaint until it is resolved.</p>
+    <p class="course">COMSATS University Islamabad | Software Project Management</p>
+  </section>
+  <section class="form-side">
+    <div class="panel">
+      <h2>Welcome</h2>
+      <p class="sub">Log in or create a student account to continue.</p>
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="active">Log in</button>
+        <button type="button" id="tabReg">Create account</button>
+      </div>
+      <form id="loginForm">
+        <label for="lUser">Username</label><input id="lUser" required autocomplete="username">
+        <label for="lPass">Password</label><input id="lPass" type="password" required autocomplete="current-password">
+        <p><button type="submit">Log in</button></p>
+      </form>
+      <form id="regForm" hidden>
+        <label for="rName">Full name</label><input id="rName" required>
+        <label for="rUser">Username</label><input id="rUser" required>
+        <label for="rPass">Password (6+ characters)</label><input id="rPass" type="password" required>
+        <p><button type="submit">Create account</button></p>
+      </form>
+      <div id="authMsg" class="msg" role="alert"></div>
+      <p class="hint">Administrators use the account provided by the university IT office.</p>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script>
+<script>initLoginPage();</script>
+</body>
+</html>

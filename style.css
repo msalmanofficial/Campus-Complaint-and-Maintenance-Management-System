@@ -1,0 +1,93 @@
+:root {
+  --bg: #f3f1f8; --panel: #ffffff; --ink: #1e1633; --muted: #5b6b79;
+  --line: #ddd6ea; --accent: #5b2c91; --accent-dark: #43206d;
+  --pending: #b45309; --pending-bg: #fef3c7;
+  --progress: #1d4ed8; --progress-bg: #dbeafe;
+  --resolved: #15803d; --resolved-bg: #dcfce7;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+header.top { background: var(--ink); color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+header.top h1 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+header.top .who { font-size: .9rem; color: #c8d3dc; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 20px; margin-bottom: 20px; }
+.panel h2 { margin: 0 0 14px; font-size: 1.05rem; }
+label { display: block; font-size: .88rem; font-weight: 600; margin: 12px 0 4px; }
+input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 4px; font: inherit; background: #fff; color: var(--ink); }
+textarea { min-height: 90px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #b79be0; outline-offset: 1px; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 4px; padding: 9px 16px; background: var(--accent); color: #fff; font-weight: 600; }
+button:hover { background: var(--accent-dark); }
+button.ghost { background: transparent; color: #fff; border: 1px solid #5c6e7e; }
+button.ghost:hover { background: #26343f; }
+button.small { padding: 6px 12px; font-size: .85rem; }
+.msg { margin-top: 12px; padding: 9px 12px; border-radius: 4px; font-size: .9rem; display: none; }
+.msg.error { display: block; background: #fee2e2; color: var(--danger); }
+.msg.ok { display: block; background: var(--resolved-bg); color: var(--resolved); }
+.auth-wrap { max-width: 420px; margin: 56px auto; }
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.tabs button { background: #e3e9ee; color: var(--ink); flex: 1; }
+.tabs button.active { background: var(--accent); color: #fff; }
+.hint { font-size: .85rem; color: var(--muted); margin-top: 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: #fafcfd; }
+.card .n { font-size: 1.8rem; font-weight: 700; }
+.card .l { font-size: .85rem; color: var(--muted); }
+.bars .row { display: grid; grid-template-columns: 110px 1fr 30px; gap: 8px; align-items: center; margin: 6px 0; font-size: .9rem; }
+.bars .track { background: #e3e9ee; height: 12px; border-radius: 3px; overflow: hidden; }
+.bars .fill { background: var(--accent); height: 100%; }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; align-items: end; margin-bottom: 14px; }
+.filters label { margin-top: 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.badge.Pending { background: var(--pending-bg); color: var(--pending); }
+.badge.In-Progress { background: var(--progress-bg); color: var(--progress); }
+.badge.Resolved { background: var(--resolved-bg); color: var(--resolved); }
+.empty { color: var(--muted); padding: 18px 0; text-align: center; }
+td .admin-edit { display: grid; gap: 6px; min-width: 190px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 720px) { .filters, .grid-2 { grid-template-columns: 1fr; } }
+
+/* ---- COMSATS branding and layout refinements ---- */
+:root { --purple: #5b2c91; --blue: #1f5fbf; }
+header.top { background: linear-gradient(90deg, #3b1d63, #5b2c91); box-shadow: 0 2px 8px rgba(30,22,51,.25); }
+header.top .brand { display: flex; align-items: center; gap: 12px; }
+header.top .brand img { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
+header.top .brand h1 { font-size: 1.05rem; line-height: 1.2; }
+header.top .brand small { display: block; font-weight: 400; font-size: .78rem; color: #d9cdee; }
+header.top .who { color: #e6dcf5; margin-right: 8px; }
+header.top .right { display: flex; align-items: center; }
+.panel { box-shadow: 0 1px 3px rgba(30,22,51,.06); }
+.panel h2 { color: var(--purple); }
+th { background: #f7f4fb; }
+tbody tr:hover { background: #faf8fd; }
+.card { border-left: 4px solid var(--purple); background: #fff; }
+.bars .fill { background: linear-gradient(90deg, var(--purple), var(--blue)); }
+.tabs button { background: #ebe6f4; }
+footer.site { text-align: center; color: var(--muted); font-size: .82rem; padding: 18px 12px 28px; }
+
+/* login page */
+.login-page { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+.brand-side { background: linear-gradient(160deg, #3b1d63 0%, #5b2c91 60%, #2a4f9e 130%); color: #fff;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 48px 40px; }
+.brand-side .logo-big { width: 200px; height: 200px; border-radius: 50%; background: #fff; padding: 4px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+.brand-side h1 { font-size: 1.9rem; line-height: 1.25; margin: 28px 0 12px; max-width: 460px; }
+.brand-side p { max-width: 420px; color: #e2d8f2; margin: 0 0 8px; }
+.brand-side .course { margin-top: 22px; font-size: .85rem; color: #c9b8e6; }
+.form-side { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 32px 20px; }
+.form-side .panel { width: 100%; max-width: 410px; padding: 26px; }
+.form-side h2 { font-size: 1.35rem; margin-bottom: 4px; }
+.form-side .sub { color: var(--muted); margin: 0 0 16px; font-size: .92rem; }
+.form-side button[type=submit] { width: 100%; padding: 11px; }
+@media (max-width: 800px) {
+  .login-page { grid-template-columns: 1fr; }
+  .brand-side { padding: 32px 20px; }
+  .brand-side .logo-big { width: 130px; height: 130px; }
+  .brand-side h1 { font-size: 1.4rem; margin-top: 18px; }
+}

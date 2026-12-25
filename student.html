@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student - Campus Complaint System</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="logo.png" alt="COMSATS logo"><h1>Campus Complaint and Maintenance System<small>COMSATS University Islamabad</small></h1></div>
+  <div class="right"><span class="who" id="who"></span> <button class="ghost small" onclick="logout()">Log out</button></div>
+</header>
+<main>
+  <div class="panel">
+    <h2>Report a problem</h2>
+    <form id="complaintForm">
+      <div class="grid-2">
+        <div><label for="category">Category</label><select id="category" required></select></div>
+        <div><label for="location">Location (room, lab, building)</label><input id="location" maxlength="100" placeholder="e.g. Lab 3, Block B"></div>
+      </div>
+      <label for="title">Short title</label><input id="title" maxlength="100" required placeholder="e.g. Projector not working">
+      <label for="description">What is wrong?</label><textarea id="description" maxlength="1000" required></textarea>
+      <p><button type="submit">Submit complaint</button></p>
+      <div id="formMsg" class="msg" role="alert"></div>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>My complaints</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Category</th><th>Complaint</th><th>Status</th><th>Admin remarks</th><th>Submitted</th></tr></thead>
+      <tbody id="myRows"></tbody></table></div>
+  </div>
+</main>
+<footer class="site">COMSATS University Islamabad - Software Project Management</footer>
+<script src="app.js"></script>
+<script>initStudentPage();</script>
+</body>
+</html>
